@@ -10,7 +10,7 @@ install("GenomicSEM")
 
 The only function in the package is called "LDSC" for now. The arguments it takes are 1. a vector of file names/paths to files which point to the munged sumstats. 2&3 vectors of population and sample prevalence of equal length, where if a trait is continuous the value should equal NA and finally the folder in which the LD scores and weights are stored (usually the same folder, and usually: "eur_w_ld_chr/").
 
-The code below should enable you to run the function if you have the munged sumstats for biplar disorder and schizophrenia used for the original LD score tutorial in your working directory as well as the LD scores in a subfolder called: "eur_w_ld_chr/"
+The code below should enable you to run the function if you have the munged sumstats for bipolar disorder and schizophrenia used for the original LD score tutorial in your working directory as well as the LD scores in a subfolder called: "eur_w_ld_chr/"
 
 ```
 
