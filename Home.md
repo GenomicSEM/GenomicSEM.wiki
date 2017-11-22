@@ -1,6 +1,6 @@
 Welcome to the summaryGSEM wiki!
 
-This is a placeholder with micro tutorial for Andrew and Eliot. The LDSC function now is a packadge. Download all files but the readme put into a folder called `GenomicSEM` and then load the packasdge as:
+This is a placeholder with micro tutorial for Andrew and Eliot. The LDSC function now is a packadge. Download all files but the readme put into a folder called `GenomicSEM` and then load the package as:
 
 
 ```
