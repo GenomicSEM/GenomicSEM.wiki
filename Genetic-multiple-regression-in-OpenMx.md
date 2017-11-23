@@ -29,7 +29,9 @@ Data$W <- round(solve(Data$V),4)
 Data$Sr <- round(Data$S,4)
 ```
 
-After data preparation we provide the data to OpenMx (where we se t the N to an arbitrary number, and forgo interpretation of the model fit statistics):
+After data preparation we provide the data to OpenMx (where we set the N to an arbitrary number, and forgo interpretation of the model fit statistics).
+
+First we construc an `mxData` object:
 
 
 ```{r}
