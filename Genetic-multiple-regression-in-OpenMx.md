@@ -13,9 +13,9 @@ require(OpenMx)
 require(semPlot)
 ```
 
-In the example we will asses wheter the correaltions between Bipolar disorder and educational attainment, schizophrenia and educational attainment and ADHD and educational attainment. This is an extension of the model rpesented in Grotzinger et al, and consetually simular to "GWIS" a method dexc4iobed in Nieuweboer et al (2016) \link{https://www.ncbi.nlm.nih.gov/pubmed/27616482} 
+In the example we will asses wheter the correaltions between Bipolar disorder and educational attainment, schizophrenia and educational attainment and ADHD and educational attainment. This is an extension of the model presented in Grotzinger et al., and conceptually similar to ["GWIS"](https://www.ncbi.nlm.nih.gov/pubmed/27616482) a method described in Nieuweboer et al. (2016) 
 
-
+To enable structural equation modeling we first run `LDSC` the function that takes care of estimating a genetic covariance matrix, scaling it to the liability scale and producing an error variance-covariance matrix based on GWAS summary data. 
 
 ```{r}
 Data <- LDSC(traits =c("ADHD_2017.LDSC.sumstats.gz","bip.sumstats.gz","scz2.sumstats.gz","EduYears_Full.LDSC.sumstats.gz"),sample.prev = c(.36,.5,.43,NA),population.prev = c(.06,.01,.01,NA),ld ="eur_w_ld_chr/",wld="eur_w_ld_chr/" )
@@ -29,12 +29,14 @@ Data$W <- round(solve(Data$V),4)
 Data$Sr <- round(Data$S,4)
 ```
 
+After data preparation we provide the data to OpenMx (where we se t the N to an arbitrary number, and forgo interpretation of the model fit statistics):
 
 
 ```{r}
 dataCov  <-mxData(Data$Sr, numObs = 100, means = NA, type = "acov", acov=Data$W, fullWeight=Data$W)
 ```
 
+Now we are realy to specify a regression model, first we specify all variances and covariances:
 
 ```{r}
 # variance paths
@@ -52,12 +54,15 @@ covPaths3     <- mxPath( from="bip", to="scz", arrows=2,
 
 ```
 
+And then we specify all regression paths (with are unidirectional):
+
 ```{r}
 # regression weights
 regPaths     <- mxPath( from=c("adhd","bip","scz"), to="EA", arrows=1,
                         free=c(T,T,T), values=0, labels=c("beta1_adhd","beta1_bip","beta1_scz") )
 ```
 
+We combine all elements into a single model:
 
 ```{r}
 # Specify the model:
@@ -68,24 +73,66 @@ multiRegModel <- mxModel("Multiple Regression Path Specification", type="RAM",
 
 ```
 
+And we then fit the model:
 
 ```{r}
 multiRegFit <- mxRun(multiRegModel)
 ```
-
+And obtain a summary:
 
 ```{r}
 summary(multiRegFit)
 ```
+The summary contains all (unstnadardized)parameter estimates and their standard error. The ratio of prameter over the standard error can be used to obtain a test statistics (Z) and perform null-hypothesis significance testing (a wald test).
 
+```
+Summary of Multiple Regression Path Specification 
+ 
+free parameters:
+         name matrix  row  col    Estimate   Std.Error lbound ubound
+1  beta1_adhd      A   EA adhd -0.36346226 0.042852838              
+2   beta1_bip      A   EA  bip  0.23156837 0.086618127              
+3   beta1_scz      A   EA  scz -0.10649138 0.107596563              
+4        var1      S adhd adhd  0.24049946 0.015704538      0       
+5        cov1      S adhd  bip  0.01129980 0.015234471              
+6        var2      S  bip  bip  0.28989988 0.028292295      0       
+7        cov2      S adhd  scz  0.02069979 0.006863743              
+8        cov3      S  bip  scz  0.14859993 0.011841069              
+9        var3      S  scz  scz  0.13979988 0.006145242      0       
+10     res_EA      S   EA   EA  0.07202653 0.007928902      0       
 
+Model Statistics: 
+               |  Parameters  |  Degrees of Freedom  |  Fit (r'Wr units)
+       Model:             10                      0         2.346748e-09
+   Saturated:             10                      0         0.000000e+00
+Independence:              4                      6                   NA
+Number of observations/statistics: 100/10
+
+chi-square:  χ² ( df=0 ) = 0,  p = 1
+Information Criteria: 
+      |  df Penalty  |  Parameters Penalty  |  Sample-Size Adjusted
+AIC:              0                20.0000                       NA
+BIC:              0                46.0517                 14.46919
+CFI: NA 
+TLI: 1   (also known as NNFI) 
+RMSEA:  0  [95% CI (NA, NA)]
+Prob(RMSEA <= 0.05): NA
+To get additional fit indices, see help(mxRefModels)
+timestamp: 2017-11-23 12:08:44 
+Wall clock time: 0.6541486 secs 
+optimizer:  CSOLNP 
+OpenMx version number: 2.8.3 
+Need help?  See help(mxSummary) 
+```
+
+To generate a path diagram of the model we fitted we can use the package semPlot: 
 
 ```{r}
 diagram <- semPlotModel(multiRegFit)
 semPaths(diagram ,residuals = T,what="std",style="OpenMx",layout="tree2",rotation=2,sizeMan = 8,shapeMan = "circle",curve=2,nCharNodes = 4,edge.color ="black",edge.label.cex = 1)
 ```
 
-Running the model produces the following (standardized) path loadings. Where Schizophrenia and EA are positively correlated, when considered in conjunction with bipolar disorder, and ADHD, their relation is negative. The relation between ADHD and EA is about equal to the actual correlation between the two, reflecting the fact that ADHD has an influence on educational attainment separate from the influences excerted by bipolar disorder and schizophrenia.
+Running the model produced the  (standardized) path loadings which feature in the path diagram below. Where Schizophrenia and EA are positively correlated, when considered in conjunction with bipolar disorder, and ADHD, their relation is negative. The relation between ADHD and EA is about equal to the actual correlation between the two, reflecting the fact that ADHD has an influence on educational attainment separate from the influences exerted by bipolar disorder and schizophrenia.
 
 ![](https://github.com/MichelNivard/GenomicSEM/blob/master/figures/Rplot.png)
 
