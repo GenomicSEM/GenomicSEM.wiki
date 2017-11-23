@@ -138,4 +138,4 @@ Running the model produced the (standardized) path loadings which feature in the
 
 ![](https://github.com/MichelNivard/GenomicSEM/blob/master/figures/Rplot.png)
 
-Some caveats apply, while we specify _directional_ effects, we actually have no evidence that the direction of effect reflects a true causal path. techniques like _mendelian randomization_ may enable us to make causal claims, or at least enable us to reject certain causal claims. 
+Some caveats apply, while we specify _directional_ effects, we actually have no evidence that the direction of effect reflects a true causal path. Techniques like _mendelian randomization_ may enable us to make causal claims, or at least enable us to reject certain causal claims. 
