@@ -1,7 +1,7 @@
 
 ### Genetic multiple regression in OpemMx
 
-For this example you are required to install GenomicSEM, which in turn requires the `devtools` packadge is installed. You also need a recent version of OpenMx to be installed. To make a path model of the final fitted model we ralso require `semPlot` to be installen
+For this example you are required to install GenomicSEM, which in turn requires the `devtools` packadge is installed. You also need a recent version of OpenMx to be installed. To make a path model of the final fitted model we also require `semPlot` to be installed
 
 
 
