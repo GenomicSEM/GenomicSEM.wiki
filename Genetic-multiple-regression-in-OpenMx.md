@@ -31,14 +31,14 @@ Data$Sr <- round(Data$S,4)
 
 After data preparation we provide the data to OpenMx (where we set the N to an arbitrary number, and forgo interpretation of the model fit statistics).
 
-First we construc an `mxData` object:
+First we construct an `mxData` object:
 
 
 ```{r}
 dataCov  <-mxData(Data$Sr, numObs = 100, means = NA, type = "acov", acov=Data$W, fullWeight=Data$W)
 ```
 
-Now we are realy to specify a regression model, first we specify all variances and covariances:
+Now we are ready to specify a regression model, first we specify all variances and covariances:
 
 ```{r}
 # variance paths
@@ -64,7 +64,7 @@ regPaths     <- mxPath( from=c("adhd","bip","scz"), to="EA", arrows=1,
                         free=c(T,T,T), values=0, labels=c("beta1_adhd","beta1_bip","beta1_scz") )
 ```
 
-We combine all elements into a single model:
+We combine all the objects which hld the specified paths into a single model:
 
 ```{r}
 # Specify the model:
@@ -75,12 +75,12 @@ multiRegModel <- mxModel("Multiple Regression Path Specification", type="RAM",
 
 ```
 
-And we then fit the model:
+And we then we fit the model:
 
 ```{r}
 multiRegFit <- mxRun(multiRegModel)
 ```
-And obtain a summary:
+And obtain a summary of the results:
 
 ```{r}
 summary(multiRegFit)
@@ -134,7 +134,7 @@ diagram <- semPlotModel(multiRegFit)
 semPaths(diagram ,residuals = T,what="std",style="OpenMx",layout="tree2",rotation=2,sizeMan = 8,shapeMan = "circle",curve=2,nCharNodes = 4,edge.color ="black",edge.label.cex = 1)
 ```
 
-Running the model produced the  (standardized) path loadings which feature in the path diagram below. Where Schizophrenia and EA are positively correlated, when considered in conjunction with bipolar disorder, and ADHD, their relation is negative. The relation between ADHD and EA is about equal to the actual correlation between the two, reflecting the fact that ADHD has an influence on educational attainment separate from the influences exerted by bipolar disorder and schizophrenia.
+Running the model produced the (standardized) path loadings which feature in the path diagram below. Where Schizophrenia and EA are positively correlated, when considered in conjunction with bipolar disorder, and ADHD, their relation is negative. The relation between ADHD and EA is about equal to the actual correlation between the two, reflecting the fact that ADHD has an influence on educational attainment separate from the influences exerted by bipolar disorder and schizophrenia.
 
 ![](https://github.com/MichelNivard/GenomicSEM/blob/master/figures/Rplot.png)
 
