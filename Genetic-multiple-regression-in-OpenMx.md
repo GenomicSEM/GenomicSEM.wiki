@@ -85,5 +85,8 @@ diagram <- semPlotModel(multiRegFit)
 semPaths(diagram ,residuals = T,what="std",style="OpenMx",layout="tree2",rotation=2,sizeMan = 8,shapeMan = "circle",curve=2,nCharNodes = 4,edge.color ="black",edge.label.cex = 1)
 ```
 
+Running the model produces the following (standardized) path loadings. Where Schizophrenia and EA are positively correlated, when considered in conjunction with bipolar disorder, and ADHD, their relation is negative. The relation between ADHD and EA is about equal to the actual correlation between the two, reflecting the fact that ADHD has an influence on educational attainment separate from the influences excerted by bipolar disorder and schizophrenia.
+
 ![](https://github.com/MichelNivard/GenomicSEM/blob/master/figures/Rplot.png)
 
+Some caveats apply, while we specify _directional_ effects, we actually have no evidence that the direction of effect reflects a true causal path. techniques like _mendelian randomization_ may enable us to make causal claims, or at least enable us to reject certain causal claims. 
