@@ -85,5 +85,5 @@ diagram <- semPlotModel(multiRegFit)
 semPaths(diagram ,residuals = T,what="std",style="OpenMx",layout="tree2",rotation=2,sizeMan = 8,shapeMan = "circle",curve=2,nCharNodes = 4,edge.color ="black",edge.label.cex = 1)
 ```
 
-![](https://drive.google.com/open?id=1A_jzmLsZ45WMXb6Jmrh2DKgEekpPh_XR)
+![](https://github.com/MichelNivard/GenomicSEM/blob/master/figures/Rplot.png)
 
