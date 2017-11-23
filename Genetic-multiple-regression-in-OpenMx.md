@@ -84,5 +84,6 @@ summary(multiRegFit)
 diagram <- semPlotModel(multiRegFit)
 semPaths(diagram ,residuals = T,what="std",style="OpenMx",layout="tree2",rotation=2,sizeMan = 8,shapeMan = "circle",curve=2,nCharNodes = 4,edge.color ="black",edge.label.cex = 1)
 ```
-![](https://www.dropbox.com/s/yu72pni4u09u3lr/Rplot.png?dl=0)
+
+[](https://www.dropbox.com/s/yu72pni4u09u3lr/Rplot.png?dl=0)
 
