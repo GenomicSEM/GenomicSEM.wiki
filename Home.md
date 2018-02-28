@@ -24,7 +24,7 @@ output <- LDSC(traits=traits,population.prev =pop.prev ,sample.prev = sample.pre
 
 ```
 
-The oubject output is a list with 5 named variables in it: `output$S` is the covariance matrix (on the liability scale). Notwe I used fictive prevalence in the code above so the results in S are slightly different then they would be in the original `LDSC` tutorial. the list also contains `output$V` which is the error variance covariance matrix in the format expected by lavaan, and `output$I` which is the matrix of intercepts and cross trait intercepts. It also contains `output$N` which contains the sample sizes and sqrt(N1N2) for the co-heritabilities and `output$m` which s the number of SNPs used to construct the LD score.
+The oubject output is a list with 5 named variables in it: `output$S` is the covariance matrix (on the liability scale). Note I used fictive prevalence in the code above so the results in S are slightly different then they would be in the original `LDSC` tutorial. the list also contains `output$V` which is the error variance covariance matrix in the format expected by lavaan, and `output$I` which is the matrix of intercepts and cross trait intercepts. It also contains `output$N` which contains the sample sizes and sqrt(N1N2) for the co-heritabilities and `output$m` which s the number of SNPs used to construct the LD score.
  
 
 
