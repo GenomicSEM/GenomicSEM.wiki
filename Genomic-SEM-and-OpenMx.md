@@ -38,7 +38,7 @@ Data$W <- round(solve(Data$V),4)
 Data$Sr <- round(Data$S,4)
 ```
 
-### Using OpenMx
+### Using OpenMx to fit a genetic multiple regression:
 
 After data preparation we provide the data to OpenMx (where we set the N to 2, and forgo interpretation of the model fit statistics). 
 
@@ -49,7 +49,9 @@ First we construct an `mxData` object:
 dataCov  <-mxData(Data$Sr, numObs = 2, means = NA, type = "acov", acov=Data$W, fullWeight=Data$W)
 ```
 
-Now we are ready to specify a regression model, first we specify all variances and covariances:
+Now we are ready to specify a regression model, first we specify all variances and covariances, and regresisons as paths.
+
+When using a path specification of the model in `OpenMx`, the fit function is always RAM which is indicated by using the type argument. We don’t have to specify the fit function explicitly with an `mxExpectation()` and `FitFunction()` argument, instead we simply add the following argument to the model: `type="RAM"`
 
 ```{r}
 # variance paths
