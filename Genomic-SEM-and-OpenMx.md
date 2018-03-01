@@ -55,7 +55,9 @@ Now we are ready to specify a regression model, first we specify all variances a
 # variance paths
 varPaths     <- mxPath( from=c("adhd","bip","scz","EA"),  arrows=2,
                         free=T,lbound = 0, values = c(1,1,1,1), labels=c("var1","var2","var3","res_EA") )
-# covariance of x and z
+
+
+# covariance between the "predictors" 
 covPaths1     <- mxPath( from="adhd", to="bip", arrows=2,
                         free=TRUE, values=0.5, labels="cov1" )
 
@@ -75,7 +77,7 @@ regPaths     <- mxPath( from=c("adhd","bip","scz"), to="EA", arrows=1,
                         free=c(T,T,T), values=0, labels=c("beta1_adhd","beta1_bip","beta1_scz") )
 ```
 
-We combine all the objects which hld the specified paths into a single model:
+We combine all the objects which hold the specified paths into a single model:
 
 ```{r}
 # Specify the model:
@@ -96,7 +98,7 @@ And obtain a summary of the results:
 ```{r}
 summary(multiRegFit)
 ```
-The summary contains all (unstnadardized)parameter estimates and their standard error. The ratio of prameter over the standard error can be used to obtain a test statistics (Z) and perform null-hypothesis significance testing (a wald test).
+The summary contains all (unstandardised)parameter estimates and their standard error. The ratio of parameter over the standard error can be used to obtain a test statistics (Z) and perform null-hypothesis significance testing (a wald test).
 
 ```
 Summary of Multiple Regression Path Specification 
