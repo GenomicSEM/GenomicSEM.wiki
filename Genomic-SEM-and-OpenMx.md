@@ -51,8 +51,6 @@ dataCov  <-mxData(Data$Sr, numObs = 2, means = NA, type = "acov", acov=Data$W, f
 
 Now we are ready to specify a regression model, first we specify all variances and covariances, and regresisons as paths.
 
-When using a path specification of the model in `OpenMx`, the fit function is always RAM which is indicated by using the type argument. We don’t have to specify the fit function explicitly with an `mxExpectation()` and `FitFunction()` argument, instead we simply add the following argument to the model: `type="RAM"`
-
 ```{r}
 # variance paths
 varPaths     <- mxPath( from=c("adhd","bip","scz","EA"),  arrows=2,
@@ -89,6 +87,8 @@ multiRegModel <- mxModel("Multiple Regression Path Specification", type="RAM",
 
 
 ```
+
+When using a path specification of the model in `OpenMx`, the fit function is always RAM which is indicated by using the type argument. We don’t have to specify the fit function explicitly with an `mxExpectation()` and `FitFunction()` argument, instead we simply add the following argument to the model: `type="RAM"`
 
 And we then we fit the model:
 
