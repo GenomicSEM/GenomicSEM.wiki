@@ -5,8 +5,11 @@ There are three primary steps necessary to running a structural model that does 
 
 The second step is to run multivariate LD-Score regression to obtain the genetic covariance (i.e., S) matrix and corresponding sampling covariance matrix (i.e., V). This is achieved by running the GSEM.process.covStruct function. We note that it would not be appropriate in this case to take output from runs of the original LD score regression to construct by hand the S and V matrix. This is because the sampling covariances that occupy the off-diagonal elements of the V matrix could not be filled in. The GSEM.process.covStruct function takes 5 arguments:  
 1. a vector of file names/paths to files which point to the munged sumstats. 
+
 2. A vectors of population prevalences of equal length. If the trait is continuous, the values should equal NA.
+
 3. A vector of samples prevalences. Again, if the trait is continuous the values should equal NA.
+
 4/5. A folder of LD scores and weights. These are typically the same folder, and in the original LD score package was called "eur_w_ld_chr". We use the same LD scores and weights for our application, though the user can supply their own if desired. Your LD folder should be in a subdirectory of the folder where your munged summary statistics are stored. The following example takes summary statistics for the p-factor and runs multivariate LD score regression. 
 
 ```
