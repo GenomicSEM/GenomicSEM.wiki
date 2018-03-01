@@ -2,8 +2,9 @@
 
 Below we have a tutorial on how to use OpenMX to fit a structural equation model to GWAS summary statistics processed using GenomicSEM.
 
-Note that in OpenMX we can use WLS, or DWLS estimators, but cannot used DWLS followed by a sandwich correction of the standard errors (the preferred method of estimation). If the GWAS are based on large samples (N > 100.000) and have high SNP heritability we recommend OpenMx users use WLS, if the GWAS are based on medium samples (N 30.000-100.000) but sample overlap is minimal we would recommend DWLS. As a result of this outcomes will not be identical between LAVAAN en OpenMx.
+Note that in OpenMX we can use WLS, or DWLS estimators, but cannot used DWLS followed by a sandwich correction of the standard errors (the preferred method of estimation). If the GWAS are based on large samples (N > 100.000) and have high SNP heritability we recommend OpenMx users use WLS, if the GWAS are based on medium samples (N 30.000-100.000) but sample overlap is minimal we would recommend DWLS. As a result of this outcomes will not be identical between lavaan en OpenMx.
 
+Model fit statistics are available for lavaan but not OpenMx, implementing these for OpenMx is high on our to-do list. 
 
 ### Genetic multiple regression in OpenMx
 
@@ -23,7 +24,6 @@ In the example we will asses wheter the correaltions between Bipolar disorder an
 
 ### Using GenomicSEM to produce the matrices S and V.
 
-
 To enable structural equation modelling we first run `GSEM.proces.covStruct` the function that takes care of estimating a genetic covariance matrix, scaling it to the liability scale and producing an error variance-covariance matrix based on GWAS summary data. 
 
 ```{r}
@@ -40,7 +40,7 @@ Data$Sr <- round(Data$S,4)
 
 ### Using OpenMx
 
-After data preparation we provide the data to OpenMx (where we set the N to 2, and forgo interpretation of the model fit statistics). Model fit statistics are available for lavaan, and implementing these for OpenMx is high on our to-do list. 
+After data preparation we provide the data to OpenMx (where we set the N to 2, and forgo interpretation of the model fit statistics). 
 
 First we construct an `mxData` object:
 
