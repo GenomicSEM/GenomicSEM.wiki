@@ -15,4 +15,4 @@ Now your ready to install the latest version of `GenomicSEM`
 install_github("MichelNivard/GenomicSEM")
 ```
 
-There’s some extra fanciness that you need to do if the version you want sits on some branch of the repository, or if the package is in a subdirectory of the main repository.
+Thats it! You  are ready to start using `GenomicSEM` 
