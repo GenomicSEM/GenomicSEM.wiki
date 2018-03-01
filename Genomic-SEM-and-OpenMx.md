@@ -2,7 +2,7 @@
 
 Below we have a tutorial on how to use OpenMX to fit a structural equation model to GWAS summary statistics processed using GenomicSEM.
 
-Note that in OpenMX we van use WLS, or DWLS estimators, but cannot used DWLS followed by a sandwich correction of the standard errors (the prefered method of estimation. If the GWAS are based on large samples (N > 100.000) and have high SNP heritability we recommend OpenMx users use WLS, if the GWAS are based on medium samples (N 30.000-100.000) but sample overlap is minimal we would recomend DWLS.
+Note that in OpenMX we can use WLS, or DWLS estimators, but cannot used DWLS followed by a sandwich correction of the standard errors (the preferred method of estimation). If the GWAS are based on large samples (N > 100.000) and have high SNP heritability we recommend OpenMx users use WLS, if the GWAS are based on medium samples (N 30.000-100.000) but sample overlap is minimal we would recommend DWLS. As a resulkt of this outcomes will not be identical between LAVAAN en OpenMx.
 
 
 ### Genetic multiple regression in OpemMx
