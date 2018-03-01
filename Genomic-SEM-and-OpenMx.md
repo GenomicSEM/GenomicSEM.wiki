@@ -21,7 +21,7 @@ require(semPlot)
 
 In the example we will asses wheter the correaltions between Bipolar disorder and educational attainment, schizophrenia and educational attainment and ADHD and educational attainment. This is an extension of the model presented in Grotzinger et al., and conceptually similar to ["GWIS"](https://www.ncbi.nlm.nih.gov/pubmed/27616482) a method described in Nieuweboer et al. (2016) 
 
-### using GenomicSEM to produce the matrices S and V.
+### Using GenomicSEM to produce the matrices S and V.
 
 
 To enable structural equation modelling we first run `GSEM.proces.covStruct` the function that takes care of estimating a genetic covariance matrix, scaling it to the liability scale and producing an error variance-covariance matrix based on GWAS summary data. 
