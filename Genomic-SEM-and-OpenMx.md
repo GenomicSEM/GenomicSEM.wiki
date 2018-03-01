@@ -21,10 +21,13 @@ require(semPlot)
 
 In the example we will asses wheter the correaltions between Bipolar disorder and educational attainment, schizophrenia and educational attainment and ADHD and educational attainment. This is an extension of the model presented in Grotzinger et al., and conceptually similar to ["GWIS"](https://www.ncbi.nlm.nih.gov/pubmed/27616482) a method described in Nieuweboer et al. (2016) 
 
-To enable structural equation modeling we first run `LDSC` the function that takes care of estimating a genetic covariance matrix, scaling it to the liability scale and producing an error variance-covariance matrix based on GWAS summary data. 
+### using GenomicSEM to produce the matrices S and V.
+
+
+To enable structural equation modelling we first run `GSEM.proces.covStruct` the function that takes care of estimating a genetic covariance matrix, scaling it to the liability scale and producing an error variance-covariance matrix based on GWAS summary data. 
 
 ```{r}
-Data <- LDSC(traits =c("ADHD_2017.LDSC.sumstats.gz","bip.sumstats.gz","scz2.sumstats.gz","EduYears_Full.LDSC.sumstats.gz"),sample.prev = c(.36,.5,.43,NA),population.prev = c(.06,.01,.01,NA),ld ="eur_w_ld_chr/",wld="eur_w_ld_chr/" )
+Data <- GSEM.proces.covStruct(traits =c("ADHD_2017.LDSC.sumstats.gz","bip.sumstats.gz","scz2.sumstats.gz","EduYears_Full.LDSC.sumstats.gz"),sample.prev = c(.36,.5,.43,NA),population.prev = c(.06,.01,.01,NA),ld ="eur_w_ld_chr/",wld="eur_w_ld_chr/" )
 
 rownames(Data$V) <- c("adhd~~adhd","adhd~~bip","adhd~~scz","adhd~~EA","bip~~bip","bip~~scz","bip~~EA","scz~~scz","scz~~EA","EA~~EA") 
 colnames(Data$V) <- rownames(Data$V) 
@@ -35,13 +38,15 @@ Data$W <- round(solve(Data$V),4)
 Data$Sr <- round(Data$S,4)
 ```
 
-After data preparation we provide the data to OpenMx (where we set the N to an arbitrary number, and forgo interpretation of the model fit statistics).
+### Using OpenMx
+
+After data preparation we provide the data to OpenMx (where we set the N to 2, and forgo interpretation of the model fit statistics). Model fit statistics are available for lavan, and implemetning these for OpenMx is on ur to-do list.
 
 First we construct an `mxData` object:
 
 
 ```{r}
-dataCov  <-mxData(Data$Sr, numObs = 100, means = NA, type = "acov", acov=Data$W, fullWeight=Data$W)
+dataCov  <-mxData(Data$Sr, numObs = 2, means = NA, type = "acov", acov=Data$W, fullWeight=Data$W)
 ```
 
 Now we are ready to specify a regression model, first we specify all variances and covariances:
