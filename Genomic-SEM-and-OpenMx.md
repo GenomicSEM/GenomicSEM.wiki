@@ -40,7 +40,7 @@ Data$Sr <- round(Data$S,4)
 
 ### Using OpenMx
 
-After data preparation we provide the data to OpenMx (where we set the N to 2, and forgo interpretation of the model fit statistics). Model fit statistics are available for lavan, and implemetning these for OpenMx is on ur to-do list.
+After data preparation we provide the data to OpenMx (where we set the N to 2, and forgo interpretation of the model fit statistics). Model fit statistics are available for lavaan, and implementing these for OpenMx is high on our to-do list. 
 
 First we construct an `mxData` object:
 
