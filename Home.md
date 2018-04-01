@@ -2,4 +2,12 @@ Welcome to the genomic SEM wiki!
 
 There are two primary types of models in Genomic SEM: one that includes the effect of individual SNPs and one that does not include SNP effects. Please see the tutorials for Models with SNP Effects and Models without SNP effects for details on how to run each. Answers to common questions can be found on the FAQs page (which we will launch as soon as we frequently get actual questions). 
 
+Contents of the wiki: 
 
+Learn how to [install](https://github.com/MichelNivard/GenomicSEM/wiki/1.-Installing-GenomicSEM) `GenomicSEM`
+
+Fit SEM models to GWAS summary data [without a SNP](https://github.com/MichelNivard/GenomicSEM/wiki/2.-Models-without-SNP-effects-(lavaan))
+
+Run a GWAS where the [SNP is included](https://github.com/MichelNivard/GenomicSEM/wiki/3.-Common-Factor-GWAS) in the structural equation model.
+
+Combine [`GenomicSEM` and `OpenMX](https://github.com/MichelNivard/GenomicSEM/wiki/4.-GenomicSEM-and-OpenMx)
