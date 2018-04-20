@@ -1,6 +1,8 @@
 **Welcome to the `genomicSEM` wiki!**
 
-There are two primary types of models in Genomic SEM: one that includes the effect of individual SNPs and one that does not include SNP effects. Please see the tutorials for Models with SNP Effects and Models without SNP effects for details on how to run each. Answers to common questions can be found on the FAQs page (which we will launch as soon as we frequently get actual questions). 
+`GenomicSEM` is software to estimate a structural equation model on traits, for which you only have access to GWAS summary statistics.
+
+There are two primary types of models in `GenomicSEM`: one that includes the effect of individual SNPs and one that does not include SNP effects. Please see the tutorials for Models with SNP Effects and Models without SNP effects for details on how to run each. Answers to common questions can be found on the FAQs page (which we will launch as soon as we frequently get actual questions). 
 
 **Contents of the wiki:**
 
