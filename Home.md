@@ -15,3 +15,5 @@ Fit SEM models to GWAS summary data [without a SNP](https://github.com/MichelNiv
 Run a GWAS where the [SNP is included](https://github.com/MichelNivard/GenomicSEM/wiki/4.-Common-Factor-GWAS) in the structural equation model.
 
 Combine [`GenomicSEM` and `OpenMX`](https://github.com/MichelNivard/GenomicSEM/wiki/5.-GenomicSEM-and-OpenMx)
+
+Get guidance on advanced models on [this page with tutorials](https://github.com/MichelNivard/GenomicSEM/wiki/Tutorials) which showcases and explains specific structural equation models you can fit using `GenomicSEM`
