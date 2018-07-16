@@ -16,7 +16,7 @@ Run a GWAS where the [SNP is included](https://github.com/MichelNivard/GenomicSE
 
 Combine [`GenomicSEM` and `OpenMX`](https://github.com/MichelNivard/GenomicSEM/wiki/5.-GenomicSEM-and-OpenMx)
 
-Get guidance on advanced models on [this page with tutorials](https://github.com/MichelNivard/GenomicSEM/wiki/6. Tutorials) which showcases and explains specific structural equation models you can fit using `GenomicSEM`
+Get guidance on advanced models on [this page with tutorials](https://github.com/MichelNivard/GenomicSEM/wiki/6.-Tutorials) which showcases and explains specific structural equation models you can fit using `GenomicSEM`
 
 
 **PGC worldwide lab meeting on genomicSEM**
