@@ -2,7 +2,7 @@
 
 `GenomicSEM` is software to estimate a structural equation model on traits, for which you only have access to GWAS summary statistics.
 
-There are two primary types of models in `GenomicSEM`: one that includes the effect of individual SNPs and one that does not include SNP effects. Please see the tutorials for Models with SNP Effects and Models without SNP effects for details on how to run each. Answers to common questions can be found on the FAQs page (which we will launch as soon as we frequently get actual questions). If you are having issues and not finding the answers anywhere on the wiki or FAQs page, we encourage you to post your question on the [google group](https://groups.google.com/forum/#!forum/genomic-sem-users)
+There are two primary types of models in `GenomicSEM`: one that includes the effect of individual SNPs and one that does not include SNP effects. Please see the tutorials for Models with SNP Effects and Models without SNP effects for details on how to run each. Answers to common questions can be found on the FAQs page (which we will launch as soon as we frequently get actual questions). If you are having issues and not finding the answers anywhere on the wiki or FAQs page, we encourage you to post your question on the [google group](https://groups.google.com/forum/#!forum/genomic-sem-users).
 
 **Contents of the wiki:**
 
