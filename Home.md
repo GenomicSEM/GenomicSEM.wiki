@@ -25,6 +25,6 @@ Get guidance on advanced models on [this page with tutorials](https://github.com
 
 **PGC worldwide lab meeting on genomicSEM**
 
-Click below for a video which provides a very clear introduction to the method/paper:
+Click below for a video which provides an introduction to the method/paper:
 
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/ECwQS5UD3YM/0.jpg)](https://www.youtube.com/watch?v=ECwQS5UD3YM?t=3m36s)
