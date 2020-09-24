@@ -6,7 +6,7 @@ There are two primary types of models in `GenomicSEM`: one that includes the eff
 
 **Feature update**: GenomicSEM can now run [HDL](https://t.co/OBHihTb7rE?amp=1) a novel method for estimating heritability and genetic correlation that can in some cases outperform LDSC. See out tutorial [HERE](https://rpubs.com/MichelNivard/640145)
 
-**Code Update**: The most recent code update is dated May 15, 2020. We recommend reinstalling to the most recent update of GenomicSEM. However, please note that changes in Genomic SEM defaults are likely to produce slight changes in results relative to previous versions. For further details, see [version history](https://github.com/MichelNivard/GenomicSEM/wiki/8.-Version-History)
+**Code Update**: The most recent code update is dated May 15, 2020. We recommend reinstalling to the most recent update of GenomicSEM. However, please note that changes in Genomic SEM defaults are likely to produce slight changes in results relative to previous versions. For further details, see [version history](https://github.com/MichelNivard/GenomicSEM/wiki/-Version-History)
 
 **Contents of the wiki:**
 
