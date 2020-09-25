@@ -4,7 +4,7 @@
 
 There are two primary types of models in `GenomicSEM`: one that includes the effect of individual SNPs and one that does not include SNP effects. Please see the tutorials for Models with SNP Effects and Models without SNP effects for details on how to run each. Answers to common questions can be found on the FAQs page (which we will launch as soon as we frequently get actual questions). If you are having issues and not finding the answers anywhere on the wiki or FAQs page, we encourage you to post your question on the [google group](https://groups.google.com/forum/#!forum/genomic-sem-users).
 
-**Introduction of Stratified Genomic SEM**: [Stratified Genomic SEM](https://github.com/MichelNivard/GenomicSEM/wiki/6.-Stratified Genomic SEM) can now be used to examine enrichment for any parameter for a model estimating in Genomic SEM.
+**Introduction of Stratified Genomic SEM**: [Stratified Genomic SEM](https://github.com/MichelNivard/GenomicSEM/wiki/6.-Stratified-Genomic-SEM) can now be used to examine enrichment for any parameter for a model estimating in Genomic SEM.
 
 **Feature update**:  GenomicSEM can now run [HDL](https://t.co/OBHihTb7rE?amp=1) a novel method for estimating heritability and genetic correlation that can in some cases outperform LDSC. See out tutorial [HERE](https://rpubs.com/MichelNivard/640145)
 
