@@ -1,11 +1,5 @@
 **Welcome to the `genomicSEM` wiki!**
 
-**A recent update to lavaan on March 10th, 2021, which Genomic SEM uses for model estimation, is causing some of the start values used  to throw an error reading: 'ModelQ_Results_WLS not found'. We are working on putting in the patches so this error isn't thrown; in the meantime the prior version of lavaan can be installed using the code directly below:
-
-library(devtools)
-install_version("lavaan", version = "0.6.7", repos = "http://cran.us.r-project.org")
-require(lavaan)
-**
 
 `GenomicSEM` is software to estimate a structural equation model on traits, for which you only have access to GWAS summary statistics.
 
