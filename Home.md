@@ -25,7 +25,7 @@ Run a GWAS with the SNP effect(s) included in a [user specified SEM](https://git
 
 Estimate [functional enrichment](https://github.com/GenomicSEM/GenomicSEM/wiki/6.-Stratified-Genomic-SEM) for any parameter in a Genomic SEM model (e.g., factor variances). 
 
-Combine [`GenomicSEM` and `OpenMX`](https://github.com/MichelNivard/GenomicSEM/wiki/7.-GenomicSEM-and-OpenMx)
+Run multivariate TWAS using [`T-SEM`](https://github.com/GenomicSEM/GenomicSEM/wiki/7.-Transcriptome-wide-SEM-(T-SEM))
 
 Get guidance on advanced models on [this page with tutorials](https://github.com/MichelNivard/GenomicSEM/wiki/8.-Tutorials) which showcases and explains specific structural equation models you can fit using `GenomicSEM`
 
