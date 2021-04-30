@@ -9,6 +9,8 @@ There are two primary types of models in `GenomicSEM`: one that includes the eff
 
 **Introduction of Stratified Genomic SEM**: [Stratified Genomic SEM](https://github.com/MichelNivard/GenomicSEM/wiki/6.-Stratified-Genomic-SEM) can now be used to examine enrichment for any parameter for a model estimating in Genomic SEM.
 
+**Introduction of Transcriptome-wide SEM**  [`T-SEM`](https://github.com/GenomicSEM/GenomicSEM/wiki/7.-Transcriptome-wide-SEM-(T-SEM)) can be used to examine the effect of imputed gene expression from FUSION on a common factor indexing genetic sharing across correlated traits. 
+
 **Feature update**:  GenomicSEM can now run [HDL](https://t.co/OBHihTb7rE?amp=1) a novel method for estimating heritability and genetic correlation that can in some cases outperform LDSC. See out tutorial [HERE](https://rpubs.com/MichelNivard/640145)
 
 **Contents of the wiki:**
